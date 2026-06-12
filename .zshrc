@@ -7,11 +7,9 @@ source ~/.exports
 # Look in ~/.oh-my-zsh/themes/
 ZSH_THEME="kardan"
 
-# Uncomment the following line to change how often to auto-update (in days).
-export UPDATE_ZSH_DAYS=2
-# Update without asking
-DISABLE_UPDATE_PROMPT=true
-DISABLE_AUTO_UPDATE=true
+# Auto-update oh-my-zsh in the background without prompting, weekly.
+zstyle ':omz:update' mode auto
+zstyle ':omz:update' frequency 7
 
 # Uncomment the following line to enable command auto-correction.
 ENABLE_CORRECTION="true"
@@ -25,7 +23,9 @@ ZSH_CUSTOM=$HOME/.oh-my-zsh-custom
 # Custom plugins may be added to ~/.oh-my-zsh/custom/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git brew macos python pip screen vi-mode vundle web-search history-substring-search nmap aws redis-cli virtualenvwrapper)
+# Note on order: zsh-autosuggestions before zsh-syntax-highlighting, and
+# history-substring-search last (it must load after syntax-highlighting).
+plugins=(git brew macos python pip screen vi-mode vundle web-search nmap aws redis-cli zsh-autosuggestions zsh-syntax-highlighting history-substring-search)
 
 export HOMEBREW_PREFIX="/opt/homebrew";
 export HOMEBREW_CELLAR="/opt/homebrew/Cellar";
@@ -44,29 +44,6 @@ source $ZSH/oh-my-zsh.sh
 alias gtwhois="whois -h who.is.gatech.edu $1"
 alias ls="ls -lahG"
 alias diff="diff -u"
-
-# Fix numeric keypad
-# 0 . Enter
-bindkey -s "^[Op" "0"
-bindkey -s "^[On" "."
-bindkey -s "^[OM" "^M"
-# 1 2 3
-bindkey -s "^[Oq" "1"
-bindkey -s "^[Or" "2"
-bindkey -s "^[Os" "3"
-# 4 5 6
-bindkey -s "^[Ot" "4"
-bindkey -s "^[Ou" "5"
-bindkey -s "^[Ov" "6"
-# 7 8 9
-bindkey -s "^[Ow" "7"
-bindkey -s "^[Ox" "8"
-bindkey -s "^[Oy" "9"
-# + -  * /
-bindkey -s "^[Ol" "+"
-bindkey -s "^[Om" "-"
-bindkey -s "^[Oj" "*"
-bindkey -s "^[Oo" "/"
 
 # Fix history substring search
 bindkey '^[[A' history-substring-search-up

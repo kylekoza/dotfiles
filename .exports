@@ -3,14 +3,19 @@ export ZSH=$HOME/.oh-my-zsh
 #export HOMEBREW_BUILD_FROM_SOURCE=1
 export HOMEBREW_NO_ANALYTICS=1
 
-export WORKON_HOME=$HOME/Envs
 export PYTHONSTARTUP=$HOME/.pythonrc
-export VIRTUALENVWRAPPER_PYTHON=/opt/homebrew/opt/python/libexec/bin/python
 export CLICOLOR=1
+
+# virtualenvwrapper is retired: Homebrew's Python is now an externally-managed
+# environment (PEP 668), so it can't be pip-installed globally. Use uv or
+# `python -m venv` instead. Old vars kept here for reference:
+#export WORKON_HOME=$HOME/Envs
+#export VIRTUALENVWRAPPER_PYTHON=/opt/homebrew/opt/python/libexec/bin/python
 
 # Preferred editor for local and remote sessions
 if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR='vim'
 else
-  export EDITOR='mvim'
+  # -f keeps MacVim in the foreground so git/commit waits for the editor
+  export EDITOR='mvim -f'
 fi

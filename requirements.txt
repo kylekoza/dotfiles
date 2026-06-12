@@ -1,4 +1,0 @@
-awscli
-requests
-virtualenv
-virtualenvwrapper
