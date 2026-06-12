@@ -1,12 +1,39 @@
-.vim/undo/
-.vim/.backup/
-.gnupg/
-.DS_Store
-Applications/
-Desktop/
-Documents/
-Downloads/
-Movies/
-Music/
-Pictures/
-Public/
+# This repo's working tree IS the home directory, so the only safe default is
+# to ignore everything and explicitly opt in the files we track. A new dotfile
+# dropped by some tool (often holding tokens or keys) is then ignored by
+# default instead of silently showing up as addable — e.g. .ssh/, .aws/,
+# .config/, .docker/, shell history files.
+
+# Ignore everything…
+*
+
+# …but descend into directories so the un-ignores below can resolve.
+!*/
+
+# --- Tracked dotfiles (opt in explicitly) ---
+!.curlrc
+!.exports
+!.gitignore
+!.gitmodules
+!.inputrc
+!.macos
+!.pythonrc
+!.vimrc
+!.zshrc
+!Brewfile
+!bootstrap.sh
+
+# The empty placeholder .gitignore files that keep otherwise-empty runtime
+# dirs tracked (.cache/, .cache/ssh/, .vim/.backup/, .vim/undo/, tmp/) are
+# matched by the !.gitignore rule above (no path = any depth). Their actual
+# contents stay ignored via the leading `*`.
+
+# --- Skip descending into large/secret trees with no tracked content ---
+# (keeps `git status` fast and avoids the .Trash permission errors)
+/Library/
+/.Trash/
+/.local/
+/.ollama/
+/Envs/
+/Dropbox
+/.dropbox/
