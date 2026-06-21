@@ -6,6 +6,9 @@ export HOMEBREW_NO_ANALYTICS=1
 export PYTHONSTARTUP=$HOME/.pythonrc
 export CLICOLOR=1
 
+# Load machine-local secrets (not committed)
+[ -f ~/.exports.local ] && source ~/.exports.local
+
 # virtualenvwrapper is retired: Homebrew's Python is now an externally-managed
 # environment (PEP 668), so it can't be pip-installed globally. Use uv or
 # `python -m venv` instead. Old vars kept here for reference:
