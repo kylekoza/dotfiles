@@ -33,7 +33,6 @@ cask "wireshark-app"
 mas "Mactracker", id: 430255202
 mas "Marked 2", id: 890031187
 mas "Microsoft Remote Desktop", id: 1295203466
-mas "Notability", id: 736189492
 mas "Patterns", id: 429449079
 mas "Remote Desktop", id: 409907375
 mas "Serial", id: 877615577
