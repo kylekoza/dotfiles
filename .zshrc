@@ -36,7 +36,7 @@ export HOMEBREW_REPOSITORY="/opt/homebrew";
 export PATH="/opt/homebrew/bin:/opt/homebrew/sbin${PATH+:$PATH}";
 export MANPATH="/opt/homebrew/share/man${MANPATH+:$MANPATH}:";
 export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}";
-export PATH=$(brew --prefix)/opt/python/libexec/bin:$HOME/bin:/usr/local/bin:/usr/local/sbin:$PATH:$HOME/.local/bin
+export PATH=$(brew --prefix)/opt/python/libexec/bin:$HOME/bin:/usr/local/bin:$PATH:$HOME/.local/bin
 
 source $ZSH/oh-my-zsh.sh
 
@@ -44,7 +44,6 @@ source $ZSH/oh-my-zsh.sh
 # plugins, and themes. Aliases can be placed here, though oh-my-zsh
 # users are encouraged to define aliases within the ZSH_CUSTOM folder.
 # For a full list of active aliases, run `alias`.
-alias gtwhois="whois -h who.is.gatech.edu $1"
 alias ls="ls -lahG"
 alias diff="diff -u"
 
