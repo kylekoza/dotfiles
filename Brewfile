@@ -1,17 +1,22 @@
 # homebrew/bundle, homebrew/cask and homebrew/core are built in now and no
 # longer need to be tapped (tapping them is deprecated and warns).
+brew "awscli"
 brew "cmake"
 brew "coreutils"
 brew "csshx"
 brew "dc3dd"
-brew "docker-completion"
+brew "gh"
 brew "git"
+brew "git-lfs"
+brew "glab"
 brew "python"
 brew "uv"
 brew "macvim"
 brew "mas"
 brew "nfdump"
 brew "nmap"
+brew "node"
+brew "shellcheck"
 brew "telnet"
 brew "tree"
 brew "wget"
@@ -24,7 +29,7 @@ cask "omnifocus"
 #cask "sequel-ace"
 cask "spotify"
 #cask "tableau"
-cask "wireshark"
+cask "wireshark-app"
 mas "Mactracker", id: 430255202
 mas "Marked 2", id: 890031187
 mas "Microsoft Remote Desktop", id: 1295203466
