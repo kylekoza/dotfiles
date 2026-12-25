@@ -3,37 +3,41 @@
 # dropped by some tool (often holding tokens or keys) is then ignored by
 # default instead of silently showing up as addable — e.g. .ssh/, .aws/,
 # .config/, .docker/, shell history files.
+#
+# Patterns are anchored with a leading / so they only match these exact paths.
+# An unanchored `!.gitignore` also matches the .gitignore inside every project
+# and plugin under the home directory.
 
-# Ignore everything…
+# Ignore everything, including directories (git never descends into them)…
 *
 
-# …but descend into directories so the un-ignores below can resolve.
-!*/
+# …except the files we track…
+!/.curlrc
+!/.exports
+!/.gitignore
+!/.gitmodules
+!/.inputrc
+!/.macos
+!/.pythonrc
+!/.vimrc
+!/.zshrc
+!/Brewfile
+!/bootstrap.sh
 
-# --- Tracked dotfiles (opt in explicitly) ---
-!.curlrc
-!.exports
-!.gitignore
-!.gitmodules
-!.inputrc
-!.macos
-!.pythonrc
-!.vimrc
-!.zshrc
-!Brewfile
-!bootstrap.sh
+# …the oh-my-zsh theme (a file can only be opted in if its parents are too)…
+!/.oh-my-zsh-custom/
+!/.oh-my-zsh-custom/themes/
+!/.oh-my-zsh-custom/themes/kardan.zsh-theme
 
-# The empty placeholder .gitignore files that keep otherwise-empty runtime
-# dirs tracked (.cache/, .cache/ssh/, .vim/.backup/, .vim/undo/, tmp/) are
-# matched by the !.gitignore rule above (no path = any depth). Their actual
-# contents stay ignored via the leading `*`.
-
-# --- Skip descending into large/secret trees with no tracked content ---
-# (keeps `git status` fast and avoids the .Trash permission errors)
-/Library/
-/.Trash/
-/.local/
-/.ollama/
-/Envs/
-/Dropbox
-/.dropbox/
+# …and the empty .gitignore files that keep runtime directories tracked.
+!/.cache/
+!/.cache/.gitignore
+!/.cache/ssh/
+!/.cache/ssh/.gitignore
+!/.vim/
+!/.vim/.backup/
+!/.vim/.backup/.gitignore
+!/.vim/undo/
+!/.vim/undo/.gitignore
+!/tmp/
+!/tmp/.gitignore
