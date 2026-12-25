@@ -277,9 +277,6 @@ imap jk <ESC>
 " Allow writing via sudo
 cnoremap w!! w !sudo tee > /dev/null %
 
-vmap v <Plug>(expand_region_expand)
-vmap <C-v> <Plug>(expand_region_shrink)
-
 " Stop that stupid window from popping up
 map q: :q
 
@@ -313,10 +310,10 @@ vmap <leader>P "+P
 """""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Some file types should wrap their text
 function! s:setupWrapping()
-  set wrap
-  set linebreak
-  set textwidth=78
-  set nolist
+  setlocal wrap
+  setlocal linebreak
+  setlocal textwidth=78
+  setlocal nolist
 endfunction
 
 " Make sure all markdown files have the correct filetype set and setup wrapping

@@ -27,6 +27,9 @@ ZSH_CUSTOM=$HOME/.oh-my-zsh-custom
 # history-substring-search last (it must load after syntax-highlighting).
 plugins=(git brew macos python pip screen vi-mode vundle web-search nmap aws redis-cli zsh-autosuggestions zsh-syntax-highlighting history-substring-search)
 
+# Keep only the first copy of each PATH entry (nested shells re-run this file).
+typeset -U path PATH
+
 export HOMEBREW_PREFIX="/opt/homebrew";
 export HOMEBREW_CELLAR="/opt/homebrew/Cellar";
 export HOMEBREW_REPOSITORY="/opt/homebrew";
