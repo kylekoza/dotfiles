@@ -22,7 +22,6 @@ brew "shellcheck"
 brew "telnet"
 brew "tree"
 brew "wget"
-brew "whatmask"
 cask "alfred"
 # coda was discontinued by Panic; its successor is Nova:
 #cask "nova"
