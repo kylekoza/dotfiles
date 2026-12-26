@@ -25,7 +25,7 @@ ZSH_CUSTOM=$HOME/.oh-my-zsh-custom
 # Add wisely, as too many plugins slow down shell startup.
 # Note on order: zsh-autosuggestions before zsh-syntax-highlighting, and
 # history-substring-search last (it must load after syntax-highlighting).
-plugins=(git brew macos python pip screen vi-mode vundle web-search nmap aws redis-cli zsh-autosuggestions zsh-syntax-highlighting history-substring-search)
+plugins=(git brew macos python pip screen vi-mode web-search nmap aws redis-cli zsh-autosuggestions zsh-syntax-highlighting history-substring-search)
 
 # Keep only the first copy of each PATH entry (nested shells re-run this file).
 typeset -U path PATH

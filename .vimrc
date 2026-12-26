@@ -1,40 +1,33 @@
 " Forget being compatible with good ol' vi
 set nocompatible
 
-" Begin Vundle init
-filetype off                   " required!
-set rtp+=~/.vim/bundle/Vundle.vim/
-call vundle#begin()
-
-silent! py3 pass
-
-if exists(':Plugin')
-  " let Vundle manage Vundle - must be first!
-  " use commands PluginInstall, PluginUpdate, PluginClean
-  Plugin 'gmarik/vundle'
+" Plugins are managed by vim-plug (https://github.com/junegunn/vim-plug).
+" Use commands PlugInstall, PlugUpdate, PlugDiff, PlugClean
+if filereadable(expand('~/.vim/autoload/plug.vim'))
+  call plug#begin('~/.vim/plugged')
 
   " Repeat.vim sets up bindings other plugins can use to make their commands
   " repeatable with the . command.
   " https://github.com/tpope/vim-repeat
-  Plugin 'tpope/vim-repeat'
+  Plug 'tpope/vim-repeat'
 
   " Fugitive is a highly-capable Git wrapper for Vim.
   " https://github.com/tpope/vim-fugitive
-  Plugin 'tpope/vim-fugitive'
+  Plug 'tpope/vim-fugitive'
 
   " Make CTRL-A / CTRL-X work on dates like 2000-03-26
   " https://github.com/tpope/vim-speeddating
-  Plugin 'tpope/vim-speeddating'
+  Plug 'tpope/vim-speeddating'
 
   " Surround.vim lets you add/change/remove surrounding chars and tags
   " https://github.com/tpope/vim-surround
-  Plugin 'tpope/vim-surround'
+  Plug 'tpope/vim-surround'
 
   " Eunuch.vim adds wrappers for various Unix commands
   " e.g., :Remove will rm the current file & delete the buffer
   "       :Move will rename both the buffer and file simultaneously
   " https://github.com/tpope/vim-eunuch
-  Plugin 'tpope/vim-eunuch'
+  Plug 'tpope/vim-eunuch'
 
   " Commentary.vim provides commenting for many languages
   " Use gcc to comment out a line (takes a count), gc to comment out the
@@ -42,40 +35,23 @@ if exists(':Plugin')
   " gc in visual mode to comment out the selection, and gc in operator
   " pending mode to target a comment.
   " https://github.com/tpope/vim-commentary
-  Plugin 'tpope/vim-commentary'
-
-  " Improves output of ga, which shows character codes for the char
-  " under the cursor. Supports HTML entities & emoji...
-  " https://github.com/tpope/vim-characterize
-  Plugin 'tpope/vim-characterize'
-
-  " Buffergator lists, selects and switches buffers
-  " Use `<Leader>b` (typically: `\b`) to open a window listing all buffers. In this
-  " window, you can use normal movement keys to select a buffer and then:
-  "   - <ENTER> to edit the selected buffer in the previous window
-  "   - <C-V> to edit the selected buffer in a new vertical split
-  "   - <C-S> to edit the selected buffer in a new horizontal split
-  "   - <C-T> to edit the selected buffer in a new tab page
-  "
-  " https://github.com/jeetsukumaran/vim-buffergator
-  Plugin 'jeetsukumaran/vim-buffergator'
+  Plug 'tpope/vim-commentary'
 
   " A Vim plugin which shows a git diff in the gutter (sign column) and
   " stages/reverts hunks. Use [c and ]c to navigate changes.
   " https://github.com/airblade/vim-gitgutter
-  Plugin 'airblade/vim-gitgutter'
+  Plug 'airblade/vim-gitgutter'
 
   " NERDTree is a tree explorer plugin for vim.
   " Open with <leader>n
-  " https://github.com/scrooloose/nerdtree
-  Plugin 'scrooloose/nerdtree'
+  " https://github.com/preservim/nerdtree
+  Plug 'preservim/nerdtree'
 
   " Tabular.vim is a plugin that aligns text by some pattern, e.g.:
   " :Tab /,
-  " will align lines by their commas. We have some mappings set up later, like
-  " <leader>t: to align on symbals and <leader>t= to align on assignment.
+  " will align lines by their commas.
   " https://github.com/godlygeek/tabular
-  Plugin 'godlygeek/tabular'
+  Plug 'godlygeek/tabular'
 
   " Provides extra text objects for things like pairs, quotes, separators and
   " arguments.
@@ -86,65 +62,52 @@ if exists(':Plugin')
   "   All also work with 'a' instead of 'i' (An vs In). Can also insert an 'n'
   "   or 'l' to target the 'next' object, e.g., vin]
   " https://github.com/wellle/targets.vim
-  Plugin 'wellle/targets.vim'
+  Plug 'wellle/targets.vim'
 
   " endwise.vim: wisely add 'end' in ruby, endfunction/endif/more in vim
   " script, etc.
   " https://github.com/tpope/vim-endwise
-  Plugin 'tpope/vim-endwise'
+  Plug 'tpope/vim-endwise'
 
-  " Syntax checker for many languages
-  " https://github.com/scrooloose/syntastic
-  Plugin 'scrooloose/syntastic'
+  " Error checking and completion as you type. Python uses Ruff and Pyright;
+  " other languages use whichever linters are installed (e.g. shellcheck).
+  "   :ALEGoToDefinition  :ALEHover  :ALERename  :ALEFindReferences
+  "   :ALEFix to format Python with Ruff
+  " https://github.com/dense-analysis/ale
+  let g:ale_completion_enabled = 1
+  let g:ale_linters = {'python': ['ruff', 'pyright']}
+  let g:ale_fixers = {'python': ['ruff_format']}
+  Plug 'dense-analysis/ale'
 
   " Simplifies the transition between multiline and single-line code
   "   gS to split a one-liner into multiple lines
   "   gJ (with the cursor on the first line of a block) to join a block into a
   "   single-line statement.
   " https://github.com/AndrewRadev/splitjoin.vim
-  Plugin 'AndrewRadev/splitjoin.vim'
+  Plug 'AndrewRadev/splitjoin.vim'
 
   " Vim Airline improves the look & functionality of the statusline.
   " It's so fancy!
-  " https://github.com/bling/vim-airline
-  Plugin 'bling/vim-airline'
+  " https://github.com/vim-airline/vim-airline
+  Plug 'vim-airline/vim-airline'
 
   " Language syntax support
-  "Plugin 'vim-ruby/vim-ruby'
-  "Plugin 'kchmck/vim-coffee-script'
-  Plugin 'pangloss/vim-javascript'
-  Plugin 'tpope/vim-markdown'
-  Plugin 'tpope/vim-git'
-  "Plugin 'tpope/vim-haml' "includes Haml, Sass and SCSS
-  "Plugin 'elixir-lang/vim-elixir'
-  Plugin 'ap/vim-css-color'
-  Plugin 'chrisbra/csv.vim'
-  Plugin 'darfink/vim-plist'
-  Plugin 'python-mode/python-mode'
+  "Plug 'vim-ruby/vim-ruby'
+  "Plug 'kchmck/vim-coffee-script'
+  "Plug 'tpope/vim-haml' "includes Haml, Sass and SCSS
+  "Plug 'elixir-lang/vim-elixir'
+  Plug 'ap/vim-css-color'
+  Plug 'chrisbra/csv.vim'
+  Plug 'darfink/vim-plist'
 
   " Colorschemes
-  Plugin 'altercation/vim-colors-solarized.git'
+  Plug 'altercation/vim-colors-solarized'
 
   " Some additional plugins
-  Plugin 'scrooloose/nerdcommenter'
-  "Plugin 'powerline/powerline'
-  "Plugin 'lervag/vim-latex'
+  "Plug 'powerline/powerline'
+  "Plug 'lervag/vim-latex'
 
-  " Plugins to only load on OS X
-  if has("unix")
-    let s:uname = system("uname -s")
-    if s:uname == "Darwin\n"
-      " Suggestion and Tab completion
-      " Requires a locally-compiled library; see docs. Note this will work
-      " fine on Linux, but disabling there since we mostly code on OS X and it
-      " can be a hassle to compile the dependent libraries.
-      " https://github.com/Valloric/YouCompleteMe
-      Plugin 'valloric/youcompleteme'
-    endif
-  endif
-
-  call vundle#end()
-  filetype plugin indent on     " required!
+  call plug#end()
 endif
 
 " Get that filetype stuff happening
@@ -296,6 +259,9 @@ nmap <leader>~ :source ~/.vimrc<CR>:redraw!<CR>:AirlineRefresh<CR>:echo "~/.vimr
 
 " Write file
 nmap <leader>w :w<CR>
+
+" Toggle the file browser
+nmap <leader>n :NERDTreeToggle<CR>
 
 " Copy & paste to system clipboard
 vmap <leader>y "+y

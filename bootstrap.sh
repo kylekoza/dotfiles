@@ -16,9 +16,9 @@ git branch --set-upstream-to=origin/master master
 git pull origin master
 git remote set-url origin git@github.com:kylekoza/dotfiles.git
 
-# These two update themselves, so they are plain clones rather than submodules.
+# oh-my-zsh updates itself, so it is a plain clone rather than a submodule.
 git clone https://github.com/ohmyzsh/ohmyzsh.git ~/.oh-my-zsh
-git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+curl -fLo ~/.vim/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim
 
 # Custom oh-my-zsh plugins (zsh-autosuggestions, zsh-syntax-highlighting)
 git submodule update --init .oh-my-zsh-custom/plugins/zsh-autosuggestions .oh-my-zsh-custom/plugins/zsh-syntax-highlighting
@@ -33,10 +33,7 @@ export HOMEBREW_NO_ANALYTICS=1
 
 brew bundle install --file="$HOME/Brewfile"
 
-vim +PluginInstall +qall
-cd ~/.vim/bundle/youcompleteme
-python3 install.py
-cd ~
+vim +PlugInstall +qall
 
 # Python tooling is handled by uv (installed via the Brewfile). Examples:
 #   uv tool install ruff                   # global CLIs, installed to ~/.local/bin
