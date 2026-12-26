@@ -27,13 +27,13 @@ cask "alfred"
 #cask "nova"
 cask "omnifocus"
 # sequel-pro has been unmaintained since ~2019; the active fork is Sequel Ace:
-#cask "sequel-ace"
+cask "sequel-ace"
 cask "spotify"
 #cask "tableau"
 cask "wireshark-app"
 mas "Mactracker", id: 430255202
 mas "Marked 2", id: 890031187
-mas "Microsoft Remote Desktop", id: 1295203466
+mas "Windows App", id: 1295203466
 mas "Patterns", id: 429449079
 mas "Remote Desktop", id: 409907375
 mas "Serial", id: 877615577
